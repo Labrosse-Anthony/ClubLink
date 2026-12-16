@@ -4,6 +4,7 @@ import HomePage from './pages/HomePage.jsx'
 import FeedPage from './pages/FeedPage.jsx'
 import CalendarPage from './pages/CalendarPage.jsx'
 import NewPostPage from './pages/NewPostPage.jsx'
+import LoginPage from './pages/LoginPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 
 function App() {
@@ -14,6 +15,7 @@ function App() {
         <Route path="/fil" element={<FeedPage />} />
         <Route path="/calendrier" element={<CalendarPage />} />
         <Route path="/annonces/nouvelle" element={<NewPostPage />} />
+        <Route path="/connexion" element={<LoginPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
