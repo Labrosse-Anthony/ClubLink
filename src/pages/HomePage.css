@@ -1,0 +1,34 @@
+.hero {
+  margin-bottom: var(--space-5);
+}
+
+.hero h1 {
+  margin-top: 0;
+  line-height: 1.2;
+}
+
+.hero__text {
+  color: var(--color-text-muted);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: var(--space-4) 0;
+}
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps h3,
+.hero + section h3 {
+  margin-bottom: var(--space-1);
+}
+
+section {
+  margin-bottom: var(--space-5);
+}
