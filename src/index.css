@@ -13,6 +13,10 @@
   --color-text-muted: #4b5563;
   --color-border: #d1d5db;
   --color-important: #b91c1c;
+  --color-important-bg: #fee2e2;
+  --color-important-text: #991b1b;
+  --color-info-bg: #dbeafe;
+  --color-info-text: #1e3a8a;
 
   /* Typographie */
   --font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
