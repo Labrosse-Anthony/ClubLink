@@ -1,9 +1,22 @@
+import { Routes, Route } from 'react-router-dom'
+import Layout from './components/Layout.jsx'
+import HomePage from './pages/HomePage.jsx'
+import FeedPage from './pages/FeedPage.jsx'
+import CalendarPage from './pages/CalendarPage.jsx'
+import NewPostPage from './pages/NewPostPage.jsx'
+import NotFoundPage from './pages/NotFoundPage.jsx'
+
 function App() {
   return (
-    <main className="app">
-      <h1>ClubLink</h1>
-      <p>La communication de ton club, simplement.</p>
-    </main>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/fil" element={<FeedPage />} />
+        <Route path="/calendrier" element={<CalendarPage />} />
+        <Route path="/annonces/nouvelle" element={<NewPostPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
   )
 }
 
