@@ -1,8 +1,10 @@
+import Badge from '../components/Badge.jsx'
 import Button from '../components/Button.jsx'
 import Card from '../components/Card.jsx'
 import { groups } from '../data/groups.js'
 import { members } from '../data/members.js'
 import { posts } from '../data/posts.js'
+import { roleLabels } from '../data/roles.js'
 import './AdminPage.css'
 
 function AdminPage() {
@@ -11,6 +13,10 @@ function AdminPage() {
     { label: 'Groupes', value: groups.length },
     { label: 'Annonces', value: posts.length },
   ]
+
+  const team = members.filter(
+    (member) => member.role === 'admin' || member.role === 'manager',
+  )
 
   return (
     <>
@@ -26,6 +32,18 @@ function AdminPage() {
           </Card>
         ))}
       </ul>
+
+      <h2>Équipe de gestion</h2>
+      <Card>
+        <ul className="team">
+          {team.map((member) => (
+            <li key={member.id}>
+              <strong>{member.name}</strong> · {member.title}{' '}
+              <Badge>{roleLabels[member.role]}</Badge>
+            </li>
+          ))}
+        </ul>
+      </Card>
 
       <h2>Outils</h2>
       <Card>

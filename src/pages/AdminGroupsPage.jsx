@@ -3,14 +3,8 @@ import Badge from '../components/Badge.jsx'
 import Card from '../components/Card.jsx'
 import { groups } from '../data/groups.js'
 import { members } from '../data/members.js'
+import { roleLabels } from '../data/roles.js'
 import './AdminGroupsPage.css'
-
-
-const roleLabels = {
-  admin: 'Administrateur',
-  coach: 'Entraîneur',
-  member: 'Membre',
-}
 
 function AdminGroupsPage() {
   return (
@@ -45,7 +39,7 @@ function AdminGroupsPage() {
                   {member.role !== 'member' && (
                     <span className="group__role">
                       {' '}
-                      · {roleLabels[member.role]}
+                      · {member.title ?? roleLabels[member.role]}
                     </span>
                   )}
                 </li>
