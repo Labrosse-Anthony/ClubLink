@@ -7,6 +7,7 @@ import NewPostPage from './pages/NewPostPage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import SignupClubPage from './pages/SignupClubPage.jsx'
 import SignupMemberPage from './pages/SignupMemberPage.jsx'
+import JoinClubPage from './pages/JoinClubPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 
 function App() {
@@ -20,6 +21,7 @@ function App() {
         <Route path="/connexion" element={<LoginPage />} />
         <Route path="/inscription/club" element={<SignupClubPage />} />
         <Route path="/inscription/membre" element={<SignupMemberPage />} />
+        <Route path="/rejoindre" element={<JoinClubPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
