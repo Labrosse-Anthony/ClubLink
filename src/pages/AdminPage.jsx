@@ -29,9 +29,16 @@ function AdminPage() {
 
       <h2>Outils</h2>
       <Card>
+        <h3>Groupes</h3>
+        <p>Consulte les groupes du club et les personnes qui en font partie.</p>
+        <Button to="/admin/groupes">Gérer les groupes</Button>
+      </Card>
+      <Card>
         <h3>Publier une annonce</h3>
         <p>Informe tout le club ou un groupe en quelques clics.</p>
-        <Button to="/annonces/nouvelle">Nouvelle annonce</Button>
+        <Button to="/annonces/nouvelle" variant="secondary">
+          Nouvelle annonce
+        </Button>
       </Card>
       <Card>
         <h3>Calendrier</h3>
