@@ -24,6 +24,9 @@ function Layout() {
             <li>
               <NavLink to="/annonces/nouvelle">Nouvelle annonce</NavLink>
             </li>
+            <li>
+              <NavLink to="/admin">Administration</NavLink>
+            </li>
           </ul>
         </nav>
       </header>
