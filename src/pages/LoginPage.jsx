@@ -32,7 +32,8 @@ function LoginPage() {
         </form>
       </Card>
       <p>
-        Pas encore de compte ? <Link to="/">Voir comment ça marche</Link>
+        Pas encore de compte ? <Link to="/inscription/membre">Créer mon compte</Link>{' '}
+        ou <Link to="/inscription/club">créer l'espace de mon club</Link>.
       </p>
     </>
   )
