@@ -1,25 +1,31 @@
-/* ==========================================================
-   Variables globales
-   Les couleurs "primary" seront remplacées par celles du club.
-   ========================================================== */
 :root {
-  /* Couleurs */
-  --color-primary: #1d4ed8;
-  --color-primary-dark: #1e3a8a;
+  /* Couleurs de marque */
+  --color-ink: #14171a;
+  --color-ink-soft: #232a31;
+  --color-accent: #c5f135;
+  --color-accent-dark: #3f6b00;
+
+  /* Couleurs utilisées par les composants. */
+  --color-primary: var(--color-ink);
+  --color-primary-dark: #2c353d;
   --color-on-primary: #ffffff;
-  --color-bg: #f9fafb;
+
+  --color-bg: #f4f5f3;
   --color-surface: #ffffff;
-  --color-text: #1f2937;
-  --color-text-muted: #4b5563;
-  --color-border: #d1d5db;
-  --color-important: #b91c1c;
-  --color-important-bg: #fee2e2;
-  --color-important-text: #991b1b;
-  --color-info-bg: #dbeafe;
-  --color-info-text: #1e3a8a;
+  --color-text: #14171a;
+  --color-text-muted: #5b636b;
+  --color-border: #e2e5e7;
+  --color-link: var(--color-accent-dark);
+
+  --color-important: #c2262e;
+  --color-important-bg: #fdecec;
+  --color-important-text: #8f1d23;
+  --color-info-bg: #edf8c8;
+  --color-info-text: #34470a;
 
   /* Typographie */
-  --font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-family: "Inter Variable", system-ui, -apple-system, "Segoe UI",
+    Roboto, sans-serif;
   --font-size-base: 1rem;
 
   /* Espacements */
@@ -29,10 +35,13 @@
   --space-4: 1.5rem;
   --space-5: 2rem;
 
-  /* Formes */
-  --radius: 0.5rem;
+  /* Formes et ombres */
+  --radius: 1rem;
+  --radius-sm: 0.5rem;
+  --radius-pill: 999px;
+  --shadow-card: 0 1px 2px rgba(20, 23, 26, 0.06),
+    0 4px 12px rgba(20, 23, 26, 0.06);
 }
-
 
 *,
 *::before,
@@ -47,10 +56,39 @@ body {
   line-height: 1.5;
   color: var(--color-text);
   background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: 1.75rem;
+  font-weight: 800;
+}
+
+h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+a {
+  color: var(--color-link);
+  font-weight: 600;
+  text-underline-offset: 0.2em;
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-primary);
+  outline: 3px solid var(--color-ink);
   outline-offset: 2px;
 }
 
