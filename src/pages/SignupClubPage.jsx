@@ -2,9 +2,9 @@ import { Link } from 'react-router-dom'
 import Button from '../components/Button.jsx'
 import Card from '../components/Card.jsx'
 import FormField from '../components/FormField.jsx'
+import { sportFamilies } from '../data/sports.js'
 
 function SignupClubPage() {
-    
   function handleSubmit(event) {
     event.preventDefault()
   }
@@ -21,13 +21,23 @@ function SignupClubPage() {
         <Card as="fieldset">
           <legend>Ton club</legend>
           <FormField label="Nom du club" name="clubName" required />
-          <FormField label="Sport" as="select" name="sport" required>
+          <FormField
+            label="Sport principal"
+            hint="Tu pourras ajouter d'autres sports plus tard"
+            as="select"
+            name="sport"
+            required
+          >
             <option value="">Choisis un sport</option>
-            <option value="tennis">Tennis</option>
-            <option value="padel">Padel</option>
-            <option value="football">Football</option>
-            <option value="basketball">Basketball</option>
-            <option value="autre">Autre</option>
+            {sportFamilies.map((family) => (
+              <optgroup key={family.id} label={family.name}>
+                {family.sports.map((sport) => (
+                  <option key={sport.id} value={sport.id}>
+                    {sport.name}
+                  </option>
+                ))}
+              </optgroup>
+            ))}
           </FormField>
           <FormField
             label="Couleur principale"
