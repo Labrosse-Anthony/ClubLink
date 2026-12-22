@@ -1,7 +1,3 @@
-// Membres du club fictif (noms inventés).
-// role : "admin", "manager", "coach" ou "member".
-// title : étiquette facultative affichée à côté du nom.
-// groupIds : les groupes où l'administrateur a placé la personne.
 export const members = [
   { id: 1, name: "Sophie Martin", role: "admin", title: "Présidente", groupIds: [] },
   { id: 2, name: "Thomas Lefèvre", role: "manager", title: "Community manager", groupIds: [] },
