@@ -1,4 +1,5 @@
 import Badge from './Badge.jsx'
+import Button from './Button.jsx'
 import Card from './Card.jsx'
 import { getGroupName } from '../data/groups.js'
 import './EventCard.css'
@@ -7,6 +8,11 @@ const typeLabels = {
   training: 'Entraînement',
   match: 'Match',
   event: 'Événement',
+}
+
+const statusLabels = {
+  yes: 'Présence confirmée',
+  no: 'Absence signalée',
 }
 
 const dayFormatter = new Intl.DateTimeFormat('fr-FR', {
@@ -19,9 +25,13 @@ const timeFormatter = new Intl.DateTimeFormat('fr-FR', {
   minute: '2-digit',
 })
 
-function EventCard({ event }) {
+function EventCard({ event, presence, onPresenceChange }) {
   const start = new Date(event.start)
   const end = new Date(event.end)
+
+  function choose(value) {
+    onPresenceChange(event.id, presence === value ? null : value)
+  }
 
   return (
     <Card>
@@ -37,6 +47,35 @@ function EventCard({ event }) {
         · {timeFormatter.format(start)} – {timeFormatter.format(end)}
       </p>
       <p className="event__place">Lieu : {event.place}</p>
+
+      {event.askPresence && (
+        <>
+          <div
+            className="event__presence"
+            role="group"
+            aria-label={`Ta présence : ${event.title}`}
+          >
+            <Button
+              variant={presence === 'yes' ? 'primary' : 'secondary'}
+              aria-pressed={presence === 'yes'}
+              onClick={() => choose('yes')}
+            >
+              Je serai présent
+            </Button>
+            <Button
+              variant={presence === 'no' ? 'primary' : 'secondary'}
+              aria-pressed={presence === 'no'}
+              onClick={() => choose('no')}
+            >
+              Je serai absent
+            </Button>
+          </div>
+
+          <p role="status" className="event__status">
+            {presence ? statusLabels[presence] : ''}
+          </p>
+        </>
+      )}
     </Card>
   )
 }

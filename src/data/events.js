@@ -7,6 +7,7 @@ export const events = [
     end: "2026-12-23T18:00",
     place: "Court 1",
     groupId: "tennis-kids",
+    askPresence: true,
   },
   {
     id: 2,
@@ -16,6 +17,7 @@ export const events = [
     end: "2026-12-24T19:30",
     place: "Court 2",
     groupId: "tennis-u13",
+    askPresence: true,
   },
   {
     id: 3,
@@ -25,6 +27,7 @@ export const events = [
     end: "2026-12-26T11:30",
     place: "Court de padel 1",
     groupId: "padel-loisirs",
+    askPresence: true,
   },
   {
     id: 4,
@@ -34,6 +37,7 @@ export const events = [
     end: "2026-12-28T18:00",
     place: "Courts 1 à 3",
     groupId: null,
+    askPresence: true,
   },
   {
     id: 5,
@@ -43,6 +47,7 @@ export const events = [
     end: "2026-12-30T18:00",
     place: "Court 1",
     groupId: "tennis-kids",
+    askPresence: false,
   },
   {
     id: 6,
@@ -52,6 +57,7 @@ export const events = [
     end: "2027-01-06T21:00",
     place: "Club-house",
     groupId: null,
+    askPresence: false,
   },
   {
     id: 7,
@@ -61,5 +67,6 @@ export const events = [
     end: "2027-01-10T12:00",
     place: "Club voisin (à confirmer)",
     groupId: "tennis-u13",
+    askPresence: true,
   },
 ]

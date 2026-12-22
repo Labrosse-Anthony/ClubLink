@@ -1,9 +1,15 @@
+import { useState } from 'react'
 import EventCard from '../components/EventCard.jsx'
 import { currentUser } from '../data/currentUser.js'
 import { events } from '../data/events.js'
 import './CalendarPage.css'
 
 function CalendarPage() {
+  const [presences, setPresences] = useState({})
+
+  function handlePresenceChange(eventId, value) {
+    setPresences((current) => ({ ...current, [eventId]: value }))
+  }
 
   const visibleEvents = events.filter(
     (event) =>
@@ -25,7 +31,11 @@ function CalendarPage() {
         <ul className="events">
           {sortedEvents.map((event) => (
             <li key={event.id}>
-              <EventCard event={event} />
+              <EventCard
+                event={event}
+                presence={presences[event.id] ?? null}
+                onPresenceChange={handlePresenceChange}
+              />
             </li>
           ))}
         </ul>
